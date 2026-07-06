@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualizations - Strategic Product Placement Analysis</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar h1 {
+            margin: 0 0 1rem 0;
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .section-title {
+            color: #34495e;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .chart-card h3 {
+            color: #2c3e50;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        canvas {
+            max-width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.75rem;
+            }
+            
+            .navbar h1 {
+                font-size: 1.3rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .container {
+                padding: 0.75rem;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .chart-card {
+                padding: 1rem;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0.5rem;
+            }
+            
+            .navbar h1 {
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            
+            .nav-links a {
+                display: block;
+                text-align: center;
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .container {
+                padding: 0.5rem;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1rem;
+            }
+            
+            .charts-grid {
+                gap: 0.75rem;
+            }
+            
+            .chart-card {
+                padding: 0.75rem;
+            }
+            
+            .chart-card h3 {
+                font-size: 0.95rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .chart-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Strategic Product Placement Analysis</h1>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/visualizations">Visualizations</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/story">Story</a></li>
+            <li><a href="/video">Video</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>📊 Data Visualizations</h2>
+
+        <h3 class="section-title">📈 Pie Charts</h3>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Sales Growth by Category</h3>
+                <div class="chart-container">
+                    <canvas id="categoryPie"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Revenue by Region</h3>
+                <div class="chart-container">
+                    <canvas id="regionPie"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">📊 Bar Charts</h3>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Sales Performance</h3>
+                <div class="chart-container">
+                    <canvas id="categoryBar"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Revenue Growth</h3>
+                <div class="chart-container">
+                    <canvas id="regionBar"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">📉 Line Charts</h3>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Sales Trend</h3>
+                <div class="chart-container">
+                    <canvas id="trendLine"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Revenue Trend</h3>
+                <div class="chart-container">
+                    <canvas id="revenueLine"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">🎯 Scatter Plots</h3>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Visibility vs Sales</h3>
+                <div class="chart-container">
+                    <canvas id="scatterPlot"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">🍩 Doughnut Charts</h3>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Brand Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="brandDoughnut"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">⭐ Radar Charts</h3>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Performance Metrics</h3>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const colors = ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#C9CBCF'];
+        
+        const opts = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+        };
+
+        // Pie - Sales by Category
+        new Chart(document.getElementById('categoryPie'), {
+            type: 'pie',
+            data: {
+                labels: ['Electronics', 'Accessories', 'Beverages', 'Food', 'Apparel', 'Beauty', 'Footwear'],
+                datasets: [{ data: [45.5, 62.5, 38.2, 42.1, 62.5, 64.14, 75.3], backgroundColor: colors }]
+            },
+            options: opts
+        });
+
+        // Pie - Revenue by Region
+        new Chart(document.getElementById('regionPie'), {
+            type: 'pie',
+            data: {
+                labels: ['North America', 'Europe', 'Asia'],
+                datasets: [{ data: [35, 30, 35], backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'] }]
+            },
+            options: opts
+        });
+
+        // Bar - Sales Performance
+        new Chart(document.getElementById('categoryBar'), {
+            type: 'bar',
+            data: {
+                labels: ['Electronics', 'Accessories', 'Beverages', 'Food', 'Apparel', 'Beauty', 'Footwear'],
+                datasets: [{ label: 'Sales Growth %', data: [45.5, 62.5, 38.2, 42.1, 62.5, 64.14, 75.3], backgroundColor: '#36A2EB' }]
+            },
+            options: { ...opts, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Bar - Revenue Growth
+        new Chart(document.getElementById('regionBar'), {
+            type: 'bar',
+            data: {
+                labels: ['North America', 'Europe', 'Asia'],
+                datasets: [{ label: 'Revenue Growth %', data: [45, 42, 48], backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'] }]
+            },
+            options: { ...opts, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Line - Sales Trend
+        new Chart(document.getElementById('trendLine'), {
+            type: 'line',
+            data: {
+                labels: ['P1', 'P5', 'P10', 'P15', 'P20', 'P25', 'P30'],
+                datasets: [{ label: 'Sales Growth %', data: [45.5, 62.5, 38.2, 42.1, 62.5, 64.14, 75.3], borderColor: '#36A2EB', backgroundColor: 'rgba(54, 162, 235, 0.1)', tension: 0.4 }]
+            },
+            options: { ...opts, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Line - Revenue Trend
+        new Chart(document.getElementById('revenueLine'), {
+            type: 'line',
+            data: {
+                labels: ['P1', 'P5', 'P10', 'P15', 'P20', 'P25', 'P30'],
+                datasets: [{ label: 'Revenue Growth %', data: [48, 60, 40, 45, 65, 62, 78], borderColor: '#FF6384', backgroundColor: 'rgba(255, 99, 132, 0.1)', tension: 0.4 }]
+            },
+            options: { ...opts, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Scatter - Visibility vs Sales
+        new Chart(document.getElementById('scatterPlot'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Products',
+                    data: [{x: 9.2, y: 54.17}, {x: 4.5, y: 8.57}, {x: 9.8, y: 60}, {x: 8.1, y: 50}, {x: 7.5, y: 48.98}],
+                    backgroundColor: '#36A2EB'
+                }]
+            },
+            options: opts
+        });
+
+        // Doughnut - Brand Distribution
+        new Chart(document.getElementById('brandDoughnut'), {
+            type: 'doughnut',
+            data: {
+                labels: ['TechBrand', 'PowerFuel', 'TimeMaster', 'RunFast', 'FizzCo', 'LuxStyle', 'Others'],
+                datasets: [{ data: [12, 8, 10, 11, 9, 13, 37], backgroundColor: colors }]
+            },
+            options: opts
+        });
+
+        // Radar - Performance Metrics
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Sales Growth', 'Revenue Growth', 'Visibility', 'Traffic', 'Effectiveness'],
+                datasets: [{
+                    label: 'Average Performance',
+                    data: [43.37, 43.37, 8.14, 8.3, 22.28],
+                    borderColor: '#36A2EB',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)'
+                }]
+            },
+            options: { ...opts, scales: { r: { beginAtZero: true } } }
+        });
+    </script>
+</body>
+</html>

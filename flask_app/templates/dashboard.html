@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Strategic Product Placement Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar h1 {
+            margin: 0 0 1rem 0;
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .dashboard-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-section > p {
+            color: #666;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin-bottom: 1.5rem;
+        }
+        
+        .tableau-embed {
+            width: 100%;
+            margin: 1.5rem 0;
+            min-height: 400px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        li {
+            color: #555;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin: 0.5rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.75rem;
+            }
+            
+            .navbar h1 {
+                font-size: 1.3rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .container {
+                padding: 0.75rem;
+            }
+            
+            .dashboard-section {
+                padding: 1rem;
+            }
+            
+            .tableau-embed {
+                min-height: 300px;
+            }
+            
+            ul {
+                margin-left: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0.5rem;
+            }
+            
+            .navbar h1 {
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            
+            .nav-links a {
+                display: block;
+                text-align: center;
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .container {
+                padding: 0.5rem;
+            }
+            
+            .dashboard-section {
+                padding: 0.75rem;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            h3 {
+                font-size: 1rem;
+            }
+            
+            .tableau-embed {
+                min-height: 250px;
+            }
+            
+            ul {
+                margin-left: 1rem;
+                padding-left: 0;
+            }
+            
+            li {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Strategic Product Placement Analysis</h1>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/visualizations">Visualizations</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/story">Story</a></li>
+            <li><a href="/video">Video</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section class="dashboard-section">
+            <h2>Interactive Dashboard</h2>
+            <p>Product Placement Performance Dashboard with interactive filters and visualizations</p>
+            
+            <div class="tableau-embed">
+                <div class='tableauPlaceholder' id='viz1710168000000' style='position: relative'><noscript><a href='#'><img alt='Product Placement Performance Dashboard' src='https://public.tableau.com/static/images/St/StrategicProductPlacementAnalysis/Dashboard/1_rss.png' style='border: none' /></a></noscript><object class='tableauViz' style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='StrategicProductPlacementAnalysis/Dashboard' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https://public.tableau.com/static/images/St/StrategicProductPlacementAnalysis/Dashboard/1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('viz1710168000000');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='827px';}
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+
+            <h3>Dashboard Features:</h3>
+            <ul>
+                <li>Sales Performance by Product Category</li>
+                <li>Revenue Growth Analysis</li>
+                <li>Placement Location Effectiveness</li>
+                <li>Consumer Demographics Impact</li>
+                <li>Regional Performance Comparison</li>
+                <li>Media Type Performance</li>
+                <li>Visibility vs Sales Correlation</li>
+                <li>ROI Analysis by Placement Type</li>
+            </ul>
+
+            <h3>Interactive Filters:</h3>
+            <ul>
+                <li>Category Filter (Multi-select)</li>
+                <li>Region Filter (Multi-select)</li>
+                <li>Media Type Filter (Single/Multi-select)</li>
+                <li>Consumer Age Group Filter (Multi-select)</li>
+                <li>Date Range Filter (Air_Date)</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
